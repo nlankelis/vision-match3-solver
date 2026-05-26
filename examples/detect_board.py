@@ -9,7 +9,7 @@ from pathlib import Path
 BOARD_LEFT = 463      # X position of top-left corner of the board
 BOARD_TOP = 281      # Y position of top-left corner of the board
 BOARD_WIDTH = 449     # Total width of the board (adjust!)
-BOARD_HEIGHT = 577    # Total height of the board (adjust!)
+BOARD_HEIGHT = 577    # Total height of the board (adjust!) test
 
 GRID_ROWS = 9
 GRID_COLS = 7
