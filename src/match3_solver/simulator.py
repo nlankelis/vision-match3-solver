@@ -11,25 +11,39 @@ EMOJI_IDS = {
 }
 
 def find_matches(board: np.ndarray) -> Set[Tuple[int, int]]:
-    """Find all positions that are part of a match (3+ in a row or column)."""
+    """Find all positions that are part of a 3+ match (horizontal or vertical)."""
     rows, cols = board.shape
     matches = set()
 
-    # Check horizontal matches (rows)
+    # Horizontal
     for r in range(rows):
-        for c in range(cols - 2):
-            if board[r, c] == board[r, c+1] == board[r, c+2] and board[r, c] != -1:
-                matches.add((r, c))
-                matches.add((r, c+1))
-                matches.add((r, c+2))
+        count = 1
+        for c in range(1, cols):
+            if board[r, c] == board[r, c-1] and board[r, c] != -1:
+                count += 1
+            else:
+                if count >= 3:
+                    for i in range(count):
+                        matches.add((r, c - 1 - i))
+                count = 1
+        if count >= 3:  # Check at end of row
+            for i in range(count):
+                matches.add((r, cols - 1 - i))
 
-    # Check vertical matches (columns)
+    # Vertical
     for c in range(cols):
-        for r in range(rows - 2):
-            if board[r, c] == board[r+1, c] == board[r+2, c] and board[r, c] != -1:
-                matches.add((r, c))
-                matches.add((r+1, c))
-                matches.add((r+2, c))
+        count = 1
+        for r in range(1, rows):
+            if board[r, c] == board[r-1, c] and board[r, c] != -1:
+                count += 1
+            else:
+                if count >= 3:
+                    for i in range(count):
+                        matches.add((r - 1 - i, c))
+                count = 1
+        if count >= 3:
+            for i in range(count):
+                matches.add((rows - 1 - i, c))
 
     return matches
 
